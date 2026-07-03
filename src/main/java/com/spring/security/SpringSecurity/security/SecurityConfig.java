@@ -2,7 +2,6 @@ package com.spring.security.SpringSecurity.security;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.http.HttpMethod;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.ProviderManager;
 import org.springframework.security.authentication.dao.DaoAuthenticationProvider;
@@ -24,7 +23,7 @@ public class SecurityConfig
     @Autowired
     private JwtFilter jwtFilter;
     @Autowired
-    private CustomerUserDetailService customerUserDetailService;
+    private CustomUserDetailService customUserDetailService;
 
     @Bean
     public SecurityFilterChain basicAuth(HttpSecurity http) throws Exception
@@ -44,7 +43,7 @@ public class SecurityConfig
     @Bean
     public UserDetailsService userDetailsService()
     {
-        return this.customerUserDetailService;
+        return this.customUserDetailService;
     }
 
 

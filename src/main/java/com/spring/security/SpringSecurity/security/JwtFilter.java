@@ -22,7 +22,7 @@ public class JwtFilter extends OncePerRequestFilter
     private JwtTokenGenerator jwtTokenGenerator;
 
     @Autowired
-    private CustomerUserDetailService customerUserDetailService;
+    private CustomUserDetailService customUserDetailService;
 
     @Override
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain) throws ServletException, IOException {
@@ -37,7 +37,7 @@ public class JwtFilter extends OncePerRequestFilter
             String username = jwtTokenGenerator.extractUsernameFromClaims(token);
 
             if (!jwtTokenGenerator.isTokenExpired(token)) {
-                UserDetails userDetails = customerUserDetailService.loadUserByUsername(username);
+                UserDetails userDetails = customUserDetailService.loadUserByUsername(username);
                 UsernamePasswordAuthenticationToken usernamePasswordAuthenticationToken = new UsernamePasswordAuthenticationToken(userDetails, null,userDetails.getAuthorities());
                 usernamePasswordAuthenticationToken.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
                 SecurityContextHolder.getContext().setAuthentication(usernamePasswordAuthenticationToken);
